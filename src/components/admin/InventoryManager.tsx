@@ -113,6 +113,18 @@ export default function InventoryManager({ showSuccess, showError }: InventoryMa
         }
     };
 
+    const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0] || null;
+
+        // Only update state if a file was actually picked
+        if (file != null) {
+            setnewInventoryItem((prev) => ({ ...prev, imageFile: file }));
+        }
+
+        // Reset so selecting the same file again still triggers onChange
+        e.target.value = "";
+    };
+
     const handleExport = () => {
         const headers = [
             "id",
@@ -292,13 +304,8 @@ export default function InventoryManager({ showSuccess, showError }: InventoryMa
                                     type="file"
                                     accept="image/*"
                                     capture="environment"
-                                    className="hidden"
-                                    onChange={(e) =>
-                                        setnewInventoryItem({
-                                            ...newInventoryItem,
-                                            imageFile: e.target.files?.[0] || null,
-                                        })
-                                    }
+                                    className="sr-only"
+                                    onChange={handleImageChange}
                                 />
                             </label>
 
@@ -308,12 +315,7 @@ export default function InventoryManager({ showSuccess, showError }: InventoryMa
                                     type="file"
                                     accept="image/*"
                                     className="hidden"
-                                    onChange={(e) =>
-                                        setnewInventoryItem({
-                                            ...newInventoryItem,
-                                            imageFile: e.target.files?.[0] || null,
-                                        })
-                                    }
+                                    onChange={handleImageChange}
                                 />
                             </label>
                         </div>
