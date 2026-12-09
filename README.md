@@ -41,6 +41,7 @@ If you are interested in contributing to this project, please read our [🤝-con
 
 - **Mayank Goel** - [@Mayank447](https://github.com/Mayank447)
 - **Mohit Singh** - [@unignoramus11](https://github.com/unignoramus11)
+- **Satkar Juneja** - [@satkarjuneja](https://github.com/satkarjuneja)
 
 
 ## Acknowledgments
